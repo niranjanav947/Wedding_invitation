@@ -28,14 +28,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Interactive Countdown
-    // Target date: June 25, 2026 IST (Using strictly ISO format for cross-browser safety)
-    const countDownDate = new Date("2026-06-25T00:00:00+05:30").getTime();
+    // Target date: June 25, 2026
+    const weddingDate = new Date(2026, 5, 25); // Month is 0-indexed, so 5 = June
 
     // Update the count down every 1 second
     const x = setInterval(function () {
-        const now = new Date().getTime();
-        const distance = countDownDate - now;
-        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        // Compare calendar dates (ignore time of day)
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const distance = weddingDate - today;
+        const days = Math.round(distance / (1000 * 60 * 60 * 24));
 
         // Update all elements with the 'countdown' class (for both desktop and mobile views)
         const countdownElements = document.querySelectorAll(".countdown");
